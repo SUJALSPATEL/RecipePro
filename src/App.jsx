@@ -10,6 +10,7 @@ function App() {
   const [recipes, setRecipes] = useState([])
   const [favorites, setFavorites] = useState([])
   const [expandedId, setExpandedId] = useState(null)
+  const [hasSearched, setHasSearched] = useState(false)
 
   const [searchTerm, setSearchTerm] = useState('')
 
@@ -29,6 +30,7 @@ function App() {
     )
     const data = await response.json()
     setRecipes(data.meals || [])
+    setHasSearched(true)
     setExpandedId(null)
   }
 
@@ -85,9 +87,14 @@ function App() {
         )}
       </div>
 
-      {recipes.length === 0 && (
+      {!hasSearched && recipes.length === 0 && (
         <div className="empty-state">
           <p>🔍 Search for a recipe above to get started!</p>
+        </div>
+      )}
+      {hasSearched && recipes.length === 0 && (
+        <div className="empty-state">
+          <p>😕 No results found. Try another food item!</p>
         </div>
       )}
       {recipes.length > 0 && visibleRecipes.length === 0 && (
